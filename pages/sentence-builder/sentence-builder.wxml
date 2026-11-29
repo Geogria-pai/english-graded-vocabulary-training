@@ -1,0 +1,84 @@
+<view class="page sentence-page">
+  <view class="hero">
+    <view class="hero-kicker">把学过的词真正用起来</view>
+    <view class="hero-title">选词造句</view>
+    <view class="hero-sub">手动选择至少2个单词，或者设置数量后让系统随机选词。</view>
+  </view>
+
+  <view class="card random-card">
+    <view>
+      <view class="card-title">让系统帮我选</view>
+      <view class="muted">每次从已学单词中随机抽取</view>
+    </view>
+    <view class="random-actions">
+      <view class="stepper">
+        <button class="step-btn" data-delta="-1" bindtap="changeCount">−</button>
+        <text class="count">{{randomCount}} 个</text>
+        <button class="step-btn" data-delta="1" bindtap="changeCount">＋</button>
+      </view>
+      <button class="mini-primary" bindtap="randomSelect">系统选词</button>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view>
+      <view class="section-title">我学过的单词</view>
+      <view class="muted">共 {{allWords.length}} 个，已选择 {{selectedWords.length}} 个</view>
+    </view>
+  </view>
+  <input class="search" placeholder="搜索单词或中文释义" value="{{searchText}}" bindinput="onSearch" />
+
+  <view class="empty card" wx:if="{{!loading && allWords.length === 0}}">
+    <view class="empty-title">还没有已学单词</view>
+    <view class="muted">先进入一节课学习至少2个单词，再回来练习造句。</view>
+  </view>
+  <scroll-view class="word-list" scroll-y wx:elif="{{filteredWords.length}}">
+    <view class="word-row {{selectedMap[item.id] ? 'selected' : ''}}" wx:for="{{filteredWords}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleWord">
+      <view class="check">{{selectedMap[item.id] ? '✓' : ''}}</view>
+      <view class="word-copy">
+        <view class="word-en">{{item.word}}</view>
+        <view class="word-cn">{{item.meaning}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="selected-block" wx:if="{{selectedWords.length}}">
+    <view class="selected-label">本次使用</view>
+    <view class="chips">
+      <view class="chip" wx:for="{{selectedWords}}" wx:key="id" data-id="{{item.id}}" bindtap="removeWord">{{item.word}} ×</view>
+    </view>
+  </view>
+
+  <view class="card writing-card">
+    <view class="card-title">写下你的英文句子</view>
+    <textarea class="sentence-input" maxlength="500" placeholder="请使用上面选中的全部单词造句…" value="{{sentence}}" bindinput="onSentenceInput" />
+    <button class="check-btn" loading="{{checking}}" disabled="{{checking}}" bindtap="check">{{checking ? '正在评改…' : '让 AI 检查'}}</button>
+  </view>
+
+  <view class="card result-card" wx:if="{{result}}">
+    <view class="result-head">
+      <view class="result-badge {{result.isCorrect ? 'good' : 'needs-work'}}">{{result.isCorrect ? '表达正确' : '继续修改'}}</view>
+      <view class="score">{{result.score}} 分</view>
+    </view>
+    <view class="demo-tip" wx:if="{{result.mode === 'demo'}}">当前为本地基础预检；配置 AI 后台后会检查语法、语义和自然度。</view>
+    <view class="result-section">
+      <view class="result-label">评语</view>
+      <view class="result-text">{{result.feedbackCn}}</view>
+    </view>
+    <view class="result-section" wx:if="{{result.corrections.length}}">
+      <view class="result-label">需要调整</view>
+      <view class="correction" wx:for="{{result.corrections}}" wx:key="*this">• {{item}}</view>
+    </view>
+    <view class="result-section" wx:if="{{result.correctedSentence}}">
+      <view class="result-label">修改后的句子</view>
+      <view class="example">{{result.correctedSentence}}</view>
+    </view>
+    <view class="result-section">
+      <view class="result-label">AI 参考句</view>
+      <view class="example">{{result.exampleSentence}}</view>
+      <view class="translation">{{result.exampleTranslation}}</view>
+    </view>
+  </view>
+
+  <view class="ai-disclaimer">AI也能犯错误，如果你认为ai评判有问题，可以找其他ai辅助认证；或到Nicobanana评论区留言</view>
+</view>

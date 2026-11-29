@@ -1,0 +1,77 @@
+<view class="page import-page">
+  <view class="import-hero">
+    <view class="hero-title">导入自己的词库</view>
+    <view class="hero-sub">支持TXT、Word DOCX和JSON，自动识别单词并按每节{{wordsPerLesson}}词连续导入</view>
+  </view>
+
+  <view class="card">
+    <view class="title">1. 选择导入位置</view>
+    <view class="form-row">
+      <text class="label">词库</text>
+      <picker class="picker-wrap" mode="selector" range="{{modules}}" value="{{moduleIndex}}" bindchange="onModuleChange">
+        <view class="picker">{{modules[moduleIndex]}} ▾</view>
+      </picker>
+    </view>
+    <view class="form-row">
+      <text class="label">从第几节开始</text>
+      <input class="input" type="number" value="{{lessonIndex}}" bindblur="onLessonInput" />
+      <text class="muted">1–{{maxLesson}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">2. 选择文件</view>
+    <view class="format-list">
+      <view class="format-item"><text class="format-tag">TXT</text><text>每行一个单词，或使用制表符分列</text></view>
+      <view class="format-item"><text class="format-tag">DOCX</text><text>Word中每段一个单词，支持表格转文本</text></view>
+      <view class="format-item"><text class="format-tag">JSON</text><text>支持完整释义、音标和例句字段</text></view>
+    </view>
+    <view class="choose-btn" bindtap="chooseFile">＋ 选择TXT或Word文件</view>
+    <view class="file-box" wx:if="{{fileName}}">
+      <view class="file-icon">{{fileTypeLabel}}</view>
+      <view class="file-info">
+        <view class="file-name">{{fileName}}</view>
+        <view class="file-status">{{importProgress || '正在读取文件'}}</view>
+      </view>
+    </view>
+    <view class="error" wx:if="{{error}}">{{error}}</view>
+  </view>
+
+  <view class="card" wx:if="{{preview.length}}">
+    <view class="preview-head">
+      <view>
+        <view class="title">3. 检查并确认</view>
+        <view class="sub">预览前5条，共识别到{{rows.length}}个单词</view>
+      </view>
+      <view class="count-pill">{{rows.length}}词</view>
+    </view>
+    <view class="prev" wx:for="{{preview}}" wx:key="word">
+      <view class="row between">
+        <text class="prev-word">{{item.word}}</text>
+        <text class="prev-phonetic">{{item.phonetic}}</text>
+      </view>
+      <view class="prev-meaning">{{item.pos}} {{item.meaning}}</view>
+      <view class="prev-example" wx:if="{{item.example}}">{{item.example}}</view>
+    </view>
+    <view class="import-btn {{importing ? 'disabled' : ''}}" bindtap="doImport">
+      {{importing ? importProgress : '确认导入词库'}}
+    </view>
+  </view>
+
+  <view class="card guide-card">
+    <view class="title">TXT推荐格式</view>
+    <view class="guide-line">只写单词：</view>
+    <view class="code">abandon
+absorb
+abstract</view>
+    <view class="guide-line">或用Tab分隔完整内容：</view>
+    <view class="code">word　meaning　example　exampleCn
+abandon　放弃　They abandoned the plan.　他们放弃了计划。</view>
+    <view class="guide-tip">只有英文单词也可以导入；系统会自动匹配现有的音标、释义和例句。旧版.doc请先在Word中另存为.docx。</view>
+  </view>
+
+  <view class="card debug-card">
+    <view class="title">数据管理</view>
+    <view class="clear-btn" bindtap="resetDemo">清空本地学习和导入数据</view>
+  </view>
+</view>

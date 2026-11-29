@@ -1,0 +1,142 @@
+<view class="page dictation-page">
+  <view class="mode-page" wx:if="{{!loading && total > 0 && mode === ''}}">
+    <view class="mode-hero">
+      <view class="mode-kicker">每日固定一组，反复听写</view>
+      <view class="mode-title">选择听写方式</view>
+      <view class="mode-sub">今天共 {{total}} 个单词</view>
+    </view>
+
+    <view class="mode-card" data-mode="online" bindtap="selectMode">
+      <view class="mode-icon">线</view>
+      <view class="mode-copy">
+        <view class="mode-name">线上听写单词</view>
+        <view class="mode-desc">听发音，在小程序里输入单词并立即检查答案</view>
+      </view>
+      <view class="mode-arrow">›</view>
+    </view>
+
+    <view class="mode-card" data-mode="paper" bindtap="selectMode">
+      <view class="mode-icon paper">纸</view>
+      <view class="mode-copy">
+        <view class="mode-name">纸笔听写单词</view>
+        <view class="mode-desc">准备纸笔，每个单词自动朗读两遍</view>
+      </view>
+      <view class="mode-arrow">›</view>
+    </view>
+  </view>
+
+  <block wx:if="{{mode === 'online'}}">
+    <view class="mode-back" bindtap="backToMode">‹ 选择其他听写方式</view>
+    <view class="dictation-head" wx:if="{{!finished}}">
+      <view>
+        <view class="head-kicker">线上听写</view>
+        <view class="head-title">今日听写</view>
+      </view>
+      <view class="head-count">{{index + 1}} / {{total}}</view>
+    </view>
+
+    <view class="progress-wrap" wx:if="{{!finished}}">
+      <view class="progress-bar" style="width: {{(index + 1) * 100 / total}}%"></view>
+    </view>
+
+    <view class="dictation-card" wx:if="{{!finished}}">
+      <view class="listen-label">点击播放，听清后输入英文单词</view>
+      <view class="listen-button" bindtap="playWord">
+        <view class="listen-icon">{{audioPlaying ? '◼' : '▶'}}</view>
+        <view class="listen-text">{{audioPlaying ? '正在播放' : '播放单词发音'}}</view>
+      </view>
+
+      <input class="answer-input {{answerState}}" value="{{input}}" disabled="{{checked}}"
+        bindinput="onInput" bindconfirm="onConfirm" confirm-type="done"
+        placeholder="在这里输入听到的单词" focus="{{!checked}}" />
+
+      <view class="answer-result {{answerState}}" wx:if="{{checked}}">
+        <view class="result-title">{{answerText}}</view>
+        <view class="result-meaning">{{current.pos}} {{current.meaning}}</view>
+        <view class="result-example" wx:if="{{current.example}}">{{current.example}}</view>
+        <view class="result-example-cn" wx:if="{{current.exampleCn}}">{{current.exampleCn}}</view>
+      </view>
+
+      <view class="action-button" wx:if="{{!checked}}" bindtap="checkAnswer">确认答案</view>
+      <view class="action-button" wx:else bindtap="next">{{index >= total - 1 ? '查看结果' : '下一个单词'}}</view>
+    </view>
+
+    <view class="score-card" wx:if="{{finished}}">
+      <view class="score-kicker">今日听写完成</view>
+      <view class="score-number">{{correctCount}}<text>/{{total}}</text></view>
+      <view class="score-text">答对{{correctCount}}个，答错{{wrongCount}}个</view>
+      <view class="score-tip" wx:if="{{wrongCount > 0}}">错词已经自动加入错题本</view>
+      <view class="score-actions">
+        <view class="score-btn primary" bindtap="restart">再听写一次</view>
+        <view class="score-btn" bindtap="goWrongBook">查看错题本</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{mode === 'paper'}}">
+    <view class="mode-back" bindtap="backToMode">‹ 选择其他听写方式</view>
+    <view class="paper-head">
+      <view>
+        <view class="head-kicker">纸笔听写</view>
+        <view class="head-title">准备好纸和笔</view>
+      </view>
+      <view class="head-count" wx:if="{{paperRunning || paperPaused}}">{{paperIndex + 1}} / {{total}}</view>
+    </view>
+
+    <view class="paper-settings" wx:if="{{!paperRunning && !paperPaused && !paperFinished}}">
+      <view class="setting-row">
+        <view>
+          <view class="setting-title">单词间隔</view>
+          <view class="setting-sub">每个单词朗读两遍后，等待再播放下一个</view>
+        </view>
+        <view class="interval-value">{{intervalSec}} 秒</view>
+      </view>
+      <slider min="3" max="20" step="1" value="{{intervalSec}}" activeColor="#d9a315" backgroundColor="#eee2ba" block-color="#d9a315" bindchange="onIntervalChange" />
+      <view class="setting-scale"><text>3秒</text><text>默认8秒</text><text>20秒</text></view>
+      <view class="paper-note">播放过程中不会显示单词，请在纸上写下听到的答案。</view>
+      <view class="action-button" bindtap="startPaper">开始纸笔听写</view>
+    </view>
+
+    <view class="paper-running" wx:if="{{paperRunning || paperPaused}}">
+      <view class="paper-progress">
+        <view class="paper-progress-bar" style="width: {{(paperIndex + 1) * 100 / total}}%"></view>
+      </view>
+      <view class="paper-status-icon">{{paperPhase === 'playing' ? '♫' : (paperPhase === 'paused' ? 'Ⅱ' : countdown)}}</view>
+      <view class="paper-status-title" wx:if="{{paperPhase === 'playing'}}">正在朗读第 {{paperIndex + 1}} 个单词</view>
+      <view class="paper-status-title" wx:elif="{{paperPhase === 'waiting'}}">{{countdown}} 秒后播放下一个</view>
+      <view class="paper-status-title" wx:else>听写已暂停</view>
+      <view class="paper-status-sub">每个单词朗读两遍 · 单词间隔 {{intervalSec}} 秒</view>
+      <view class="paper-controls">
+        <view class="score-btn primary" wx:if="{{paperRunning}}" bindtap="pausePaper">暂停</view>
+        <view class="score-btn primary" wx:else bindtap="resumePaper">继续</view>
+        <view class="score-btn" bindtap="backToMode">结束听写</view>
+      </view>
+    </view>
+
+    <view class="score-card" wx:if="{{paperFinished}}">
+      <view class="paper-done-icon">✓</view>
+      <view class="empty-title">纸笔听写完成</view>
+      <view class="empty-sub">已朗读 {{total}} 个单词，每个单词两遍。</view>
+      <view class="score-actions">
+        <view class="score-btn primary" bindtap="restartPaper">再听写一次</view>
+        <view class="score-btn" bindtap="togglePaperAnswers">{{showPaperAnswers ? '收起答案' : '核对答案'}}</view>
+      </view>
+      <scroll-view class="paper-answers" scroll-y wx:if="{{showPaperAnswers}}">
+        <view class="paper-answer" wx:for="{{words}}" wx:key="id">
+          <text class="answer-no">{{index + 1}}.</text>
+          <text class="answer-word">{{item.word}}</text>
+          <text class="answer-meaning">{{item.meaning}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </block>
+
+  <view class="empty-card" wx:if="{{!loading && total === 0}}">
+    <view class="empty-icon">听</view>
+    <view class="empty-title">还没有可听写的单词</view>
+    <view class="empty-sub">请先进入课节学习，并把单词标记为“认识”。系统会从已认识的单词中随机选择最多20个。</view>
+    <view class="empty-btn" bindtap="goStudy">去学习并标记单词</view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">正在准备今日单词…</view>
+</view>

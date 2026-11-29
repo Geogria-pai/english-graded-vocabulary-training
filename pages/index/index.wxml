@@ -1,0 +1,106 @@
+<view class="page home-page">
+  <view class="welcome-card">
+    <view class="welcome-kicker">多读多练习</view>
+    <view class="welcome-sub">按课节学习、拼写练习、发音例句与随堂测试</view>
+    <view class="today-row">
+      <view>
+        <view class="today-number">{{todayText}}</view>
+        <view class="today-label">今日学习进度</view>
+      </view>
+    </view>
+    <view class="home-progress">
+      <view class="home-progress-bar" style="width: {{todayPercent}}%"></view>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <view>
+      <view class="section-title">我的词库</view>
+      <view class="section-sub">点击词库，选择一节课开始学习</view>
+    </view>
+    <view class="section-link" bindtap="goModules">全部</view>
+  </view>
+
+  <view class="library-grid">
+    <view class="library-card" wx:for="{{libraries}}" wx:key="id"
+      data-id="{{item.id}}" data-name="{{item.name}}" bindtap="openLibrary">
+      <view class="library-top">
+        <view class="library-icon" style="background: {{item.color}}">{{item.icon}}</view>
+        <view class="library-level">{{item.level}}</view>
+      </view>
+      <view class="library-name">{{item.name}}</view>
+      <view class="library-meta">{{item.lessonText}}</view>
+      <view class="library-progress">
+        <view class="library-progress-bar" style="width: {{item.progress.percent}}%; background: {{item.color}}"></view>
+      </view>
+      <view class="library-foot">
+        <text>{{item.progressText}}</text>
+        <text class="library-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head compact" wx:if="{{nextLesson}}">
+    <view class="section-title">继续学习</view>
+  </view>
+  <view class="continue-card" wx:if="{{nextLesson}}" bindtap="goLesson">
+    <view class="continue-main">
+      <view class="continue-badge">继续</view>
+      <view>
+        <view class="continue-title">{{nextLesson.moduleName}}</view>
+        <view class="continue-sub">{{nextLesson.title}} · {{nextLesson.topic}}</view>
+      </view>
+    </view>
+    <view class="continue-action">学习单词 ›</view>
+  </view>
+
+  <view class="section-head compact">
+    <view class="section-title">学习工具</view>
+  </view>
+  <view class="tool-grid">
+    <view class="tool-card" bindtap="goDailyDictation">
+      <view class="tool-icon">听</view>
+      <view class="tool-name">每日听写</view>
+      <view class="tool-sub">已掌握词中抽20个</view>
+    </view>
+    <view class="tool-card" bindtap="goWrongBook">
+      <view class="tool-icon">错</view>
+      <view class="tool-name">错题本</view>
+      <view class="tool-sub">集中复习易错词</view>
+    </view>
+    <view class="tool-card" bindtap="goSentenceBuilder">
+      <view class="tool-icon">句</view>
+      <view class="tool-name">造句练习</view>
+      <view class="tool-sub">选词造句 · AI评改</view>
+    </view>
+    <view class="tool-card" bindtap="goVocabTest">
+      <view class="tool-icon">测</view>
+      <view class="tool-name">词汇量测试</view>
+      <view class="tool-sub">了解当前水平</view>
+    </view>
+    <view class="tool-card" bindtap="goImport">
+      <view class="tool-icon">导</view>
+      <view class="tool-name">导入词表</view>
+      <view class="tool-sub">加入自己的单词</view>
+    </view>
+  </view>
+
+  <view class="sync-tip" wx:if="{{pendingCount > 0}}" bindtap="retryPending">
+    有 {{pendingCount}} 条记录待同步，点此重试
+  </view>
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+
+  <view class="weekly-setting">
+    <view class="weekly-setting-main" bindtap="viewWeeklyReport">
+      <view class="weekly-setting-icon">报</view>
+      <view class="weekly-setting-copy">
+        <view class="weekly-setting-title">每周学习报告</view>
+        <view class="weekly-setting-sub">每周一上午10点 · 点击查看上周报告</view>
+        <view class="weekly-setting-status" wx:if="{{weeklyReportEnabled}}">
+          {{weeklyReportSubscribed ? '微信推送已开启' : '周报已开启，微信推送待授权'}}
+        </view>
+      </view>
+    </view>
+    <switch checked="{{weeklyReportEnabled}}" bindchange="toggleWeeklyReport" color="#d9a315" />
+  </view>
+</view>

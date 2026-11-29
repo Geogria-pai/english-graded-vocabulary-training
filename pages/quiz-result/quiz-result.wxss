@@ -1,0 +1,72 @@
+.score-card {
+  text-align: center;
+  padding: 48rpx 28rpx 36rpx;
+}
+
+.score {
+  font-size: 110rpx;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.score.pass { color: #22a06b; }
+.score.fail { color: #e08a1e; }
+
+.score-label {
+  color: #8a94a6;
+  font-size: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.row.center {
+  justify-content: center;
+}
+
+.row.center .tag {
+  margin: 0 8rpx;
+}
+
+.warn {
+  background: #fff8ec;
+}
+
+.btn.mini {
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 28rpx;
+  border-radius: 30rpx;
+  background: #4f7cff;
+  color: #fff;
+  font-size: 26rpx;
+}
+
+.wrong {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f2f6;
+}
+
+.wrong:last-child {
+  border-bottom: none;
+}
+
+.wrong-word {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.wrong-line {
+  font-size: 26rpx;
+  color: #5a6478;
+  margin-top: 8rpx;
+}
+
+.wrong-line.err {
+  color: #e05252;
+}
+
+.wrong-line .k {
+  display: inline-block;
+  width: 110rpx;
+  color: #a0a8b8;
+  font-size: 24rpx;
+}

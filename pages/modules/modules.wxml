@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="tip">按词汇量区间划分模块，完成课节学习后可以进行测试</view>
+
+  <view class="card module" wx:for="{{modules}}" wx:key="id" data-id="{{item.id}}" bindtap="openLessons">
+    <view class="row between">
+      <view class="mod-name">{{item.name}}</view>
+      <text class="tag">{{item.level}}</text>
+    </view>
+    <view class="sub">{{item.subtitle}} · 共 {{item.totalWords}} 词</view>
+    <view class="mod-desc">{{item.desc}}</view>
+    <view class="progress">
+      <view class="bar" style="width: {{item.progress.percent}}%; background: {{item.color}}"></view>
+    </view>
+    <view class="row between mod-foot">
+      <text class="muted">已完成 {{item.progressText}}</text>
+      <text class="strong" style="color: {{item.color}}">{{item.progress.percent}}%</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && !modules.length}}">暂无模块，可在 config/index.js 中配置</view>
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+</view>

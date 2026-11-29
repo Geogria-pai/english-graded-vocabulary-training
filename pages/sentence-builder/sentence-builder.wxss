@@ -1,0 +1,46 @@
+page { background: #fff8d6; color: #382e1c; }
+.sentence-page { padding: 24rpx; padding-bottom: 60rpx; }
+.hero { padding: 34rpx 30rpx; border-radius: 30rpx; background: linear-gradient(145deg, #fff0a8, #ffe089); box-shadow: 0 14rpx 34rpx rgba(143, 99, 0, .12); }
+.hero-kicker { color: #7a5d12; font-size: 22rpx; }
+.hero-title { margin-top: 8rpx; font-size: 44rpx; font-weight: 800; }
+.hero-sub { margin-top: 10rpx; color: #745b22; font-size: 24rpx; line-height: 1.6; }
+.card { margin-top: 22rpx; padding: 26rpx; border-radius: 24rpx; background: rgba(255,255,255,.94); box-shadow: 0 8rpx 24rpx rgba(82,64,22,.07); }
+.card-title, .section-title { font-size: 28rpx; font-weight: 800; }
+.muted { margin-top: 6rpx; color: #958a73; font-size: 21rpx; }
+.random-card { display: flex; justify-content: space-between; align-items: center; }
+.random-actions { display: flex; align-items: center; gap: 12rpx; }
+.stepper { display: flex; align-items: center; border: 2rpx solid #f1dda0; border-radius: 18rpx; overflow: hidden; }
+.step-btn { width: 56rpx; height: 54rpx; padding: 0; margin: 0; border-radius: 0; background: #fff9df; color: #795a09; font-size: 28rpx; line-height: 54rpx; }
+.step-btn::after, .mini-primary::after, .check-btn::after { border: 0; }
+.count { min-width: 72rpx; text-align: center; font-size: 22rpx; }
+.mini-primary { height: 58rpx; padding: 0 20rpx; margin: 0; border-radius: 18rpx; background: #d9a315; color: #fff; font-size: 22rpx; line-height: 58rpx; }
+.section-head { margin: 34rpx 4rpx 16rpx; }
+.search { height: 76rpx; padding: 0 24rpx; border-radius: 20rpx; background: #fff; font-size: 24rpx; box-shadow: 0 6rpx 18rpx rgba(82,64,22,.05); }
+.word-list { height: 480rpx; margin-top: 14rpx; border-radius: 22rpx; background: rgba(255,255,255,.9); }
+.word-row { display: flex; align-items: center; padding: 20rpx 22rpx; border-bottom: 1rpx solid #f1ead8; }
+.word-row.selected { background: #fff1b6; }
+.check { width: 38rpx; height: 38rpx; margin-right: 18rpx; border: 2rpx solid #d7c58c; border-radius: 12rpx; color: #8a6810; text-align: center; line-height: 38rpx; font-weight: 800; }
+.selected .check { border-color: #d9a315; background: #ffe28a; }
+.word-en { font-size: 27rpx; font-weight: 750; }
+.word-cn { margin-top: 4rpx; color: #8c8068; font-size: 21rpx; }
+.empty { text-align: center; padding: 52rpx 28rpx; }
+.empty-title { font-size: 28rpx; font-weight: 750; }
+.selected-block { margin-top: 24rpx; }
+.selected-label { color: #6f5b2e; font-size: 22rpx; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; margin: 8rpx -5rpx 0; }
+.chip { margin: 5rpx; padding: 10rpx 16rpx; border-radius: 24rpx; background: #ffe28a; color: #604709; font-size: 22rpx; }
+.sentence-input { box-sizing: border-box; width: 100%; min-height: 190rpx; margin-top: 18rpx; padding: 20rpx; border-radius: 18rpx; background: #fffaf0; font-size: 27rpx; line-height: 1.6; }
+.check-btn { margin-top: 20rpx; border-radius: 22rpx; background: #d9a315; color: #fff; font-size: 27rpx; font-weight: 750; }
+.result-head { display: flex; align-items: center; justify-content: space-between; }
+.result-badge { padding: 9rpx 17rpx; border-radius: 20rpx; font-size: 22rpx; font-weight: 700; }
+.result-badge.good { background: #e8f6df; color: #357426; }
+.result-badge.needs-work { background: #fff0cf; color: #9a6500; }
+.score { font-size: 34rpx; font-weight: 800; color: #9a7411; }
+.demo-tip { margin-top: 18rpx; padding: 16rpx; border-radius: 14rpx; background: #fff7d5; color: #836618; font-size: 20rpx; line-height: 1.5; }
+.result-section { margin-top: 24rpx; }
+.result-label { color: #887959; font-size: 21rpx; font-weight: 700; }
+.result-text, .correction, .example { margin-top: 8rpx; font-size: 25rpx; line-height: 1.65; }
+.correction { color: #805f0a; }
+.example { padding: 18rpx; border-radius: 16rpx; background: #fff9e1; font-weight: 650; }
+.translation { margin-top: 9rpx; color: #857b67; font-size: 22rpx; line-height: 1.55; }
+.ai-disclaimer { margin: 30rpx 18rpx 0; color: #9b9078; font-size: 20rpx; line-height: 1.7; text-align: center; }

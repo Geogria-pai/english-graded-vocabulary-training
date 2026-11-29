@@ -1,0 +1,82 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/modules/modules",
+    "pages/lessons/lessons",
+    "pages/words/words",
+    "pages/quiz/quiz",
+    "pages/quiz-result/quiz-result",
+    "pages/wrong-book/wrong-book",
+    "pages/daily-dictation/daily-dictation",
+    "pages/sentence-builder/sentence-builder",
+    "pages/weekly-report/weekly-report",
+    "pages/vocab-test/vocab-test",
+    "pages/vocab-result/vocab-result",
+    "pages/import/import"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#fff8d6",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Nicobanana单词带背",
+    "backgroundColor": "#fff8d6",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#8a94a6",
+    "selectedColor": "#b8860b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/modules/modules",
+        "text": "模块"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "subpackages": [
+    {
+      "root": "speech-audio-1",
+      "pages": [
+        "loader/index"
+      ]
+    },
+    {
+      "root": "speech-audio-2",
+      "pages": [
+        "loader/index"
+      ]
+    },
+    {
+      "root": "speech-audio-3",
+      "pages": [
+        "loader/index"
+      ]
+    },
+    {
+      "root": "speech-audio-4",
+      "pages": [
+        "loader/index"
+      ]
+    },
+    {
+      "root": "cet6-audio-1",
+      "pages": [
+        "loader/index"
+      ]
+    },
+    {
+      "root": "cet6-audio-2",
+      "pages": [
+        "loader/index"
+      ]
+    }
+  ]
+}

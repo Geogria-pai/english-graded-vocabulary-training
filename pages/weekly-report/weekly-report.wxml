@@ -1,0 +1,61 @@
+<view class="page report-page">
+  <view class="report-hero">
+    <view class="hero-kicker">{{rangeText}}</view>
+    <view class="hero-title">每周学习报告</view>
+    <view class="hero-summary">{{report.summary}}</view>
+  </view>
+
+  <view class="section-title">学习概览</view>
+  <view class="stats-grid">
+    <view class="stat-card">
+      <view class="stat-number">{{report.activeDays}}</view>
+      <view class="stat-label">学习天数</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{report.learnedWords}}</view>
+      <view class="stat-label">学习单词</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{report.studyMinutes}}</view>
+      <view class="stat-label">学习分钟</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-number">{{report.testCount}}</view>
+      <view class="stat-label">测试次数</view>
+    </view>
+  </view>
+
+  <view class="section-title">测试与听写</view>
+  <view class="detail-card">
+    <view class="detail-row">
+      <text>单词测试</text>
+      <text class="detail-value">{{report.testCount}}次 · 平均{{report.testAverage}}分</text>
+    </view>
+    <view class="detail-row">
+      <text>最高成绩</text>
+      <text class="detail-value">{{report.bestScore}}分</text>
+    </view>
+    <view class="detail-row">
+      <text>每日听写</text>
+      <text class="detail-value">{{report.dictationCount}}次 · {{report.dictationAccuracy}}%</text>
+    </view>
+    <view class="detail-row">
+      <text>已认识单词</text>
+      <text class="detail-value">{{report.knownWords}}个</text>
+    </view>
+    <view class="detail-row last">
+      <text>当前错题</text>
+      <text class="detail-value warm">{{report.wrongWords}}个</text>
+    </view>
+  </view>
+
+  <view class="suggest-card">
+    <view class="suggest-title">本周建议</view>
+    <view class="suggest-text">{{suggestion}}</view>
+  </view>
+
+  <view class="action-row">
+    <view class="action-btn primary" bindtap="goDictation">开始每日听写</view>
+    <view class="action-btn" bindtap="goWrongBook">复习错题本</view>
+  </view>
+</view>

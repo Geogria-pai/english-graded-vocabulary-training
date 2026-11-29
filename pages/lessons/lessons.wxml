@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="card head">
+    <view class="row between">
+      <view class="title">{{moduleName}}</view>
+      <text class="tag">已完成 {{doneCount}}/{{lessons.length}}</text>
+    </view>
+    <view class="sub">每节 50 词，学完可以直接测试</view>
+  </view>
+
+  <view class="grid">
+    <view class="lesson {{item.status}}" wx:for="{{lessons}}" wx:key="id" data-id="{{item.id}}" bindtap="openWords">
+      <view class="lesson-no">{{item.index}}</view>
+      <view class="lesson-topic">{{item.topic}}</view>
+      <view class="lesson-range">{{item.rangeText}} 词</view>
+      <view class="lesson-status" wx:if="{{item.passed}}">已通过 {{item.bestScore}}分</view>
+      <view class="lesson-status learn" wx:elif="{{item.wordsViewed > 0}}">学习 {{item.percent}}%</view>
+      <view class="lesson-status todo" wx:else>未开始</view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!loading && !lessons.length}}">该模块暂无课节</view>
+  <view class="loading" wx:if="{{loading}}">加载中…</view>
+</view>

@@ -1,0 +1,190 @@
+<view class="page words-page" wx:if="{{total > 0}}">
+  <view class="bar-wrap">
+    <view class="row between">
+      <text class="lesson-label">{{lesson.title}} · {{lesson.topic}}</text>
+      <text class="lesson-label">{{mode === 'spell' && spellMode === 'paper' ? paperIndex + 1 : index + 1}} / {{total}}</text>
+    </view>
+    <view class="progress"><view class="bar" style="width: {{mode === 'spell' && spellMode === 'paper' ? (paperIndex + 1) * 100 / total : percent}}%"></view></view>
+  </view>
+
+  <view class="mode-tabs">
+    <view class="mode-tab {{mode === 'learn' ? 'active' : ''}}" data-mode="learn" bindtap="switchMode">学习单词</view>
+    <view class="mode-tab {{mode === 'spell' ? 'active' : ''}}" data-mode="spell" bindtap="switchMode">拼写单词</view>
+    <view class="mode-tab {{mode === 'list' ? 'active' : ''}}" data-mode="list" bindtap="switchMode">全部单词</view>
+  </view>
+
+  <block wx:if="{{mode === 'learn'}}">
+    <swiper class="swiper" current="{{index}}" bindchange="onSwiperChange" duration="200">
+      <swiper-item wx:for="{{words}}" wx:key="id">
+        <view class="word-card">
+          <view class="word-head">
+            <view>
+              <view class="word">{{item.word}}</view>
+              <view class="phonetic">{{item.phonetic}}</view>
+            </view>
+            <view class="sound-main" bindtap="playCurrent">{{audioPlaying ? '◼' : '▶'}}</view>
+          </view>
+
+          <view class="meaning-row">
+            <text class="pos-tag">{{item.pos}}</text>
+            <text class="meaning">{{item.meaning}}</text>
+          </view>
+
+          <view class="example-card">
+            <view class="block-title-row">
+              <view class="block-title">例句</view>
+              <view class="mini-sound" bindtap="playExample">▶ 听例句</view>
+            </view>
+            <view class="ex">{{item.example}}</view>
+            <view class="ex-cn">{{item.exampleCn}}</view>
+          </view>
+
+          <view class="memory-row" wx:if="{{item.collocation || item.mnemonic}}">
+            <view class="memory-item" wx:if="{{item.collocation}}">
+              <view class="memory-label">常用搭配</view>
+              <view>{{item.collocation}}</view>
+            </view>
+            <view class="memory-item" wx:if="{{item.mnemonic}}">
+              <view class="memory-label">记忆提示</view>
+              <view>{{item.mnemonic}}</view>
+            </view>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <view class="auto-row" bindtap="toggleAutoPlay">
+      <view class="switch-dot {{autoPlay ? 'on' : ''}}"><view></view></view>
+      <text>自动播放单词和例句</text>
+    </view>
+
+    <view class="mark-row">
+      <view class="mark {{currentStatus === 'unknown' ? 'on-red' : ''}}" data-status="unknown" bindtap="mark">不认识</view>
+      <view class="mark {{currentStatus === 'fuzzy' ? 'on-orange' : ''}}" data-status="fuzzy" bindtap="mark">有点模糊</view>
+      <view class="mark {{currentStatus === 'known' ? 'on-green' : ''}}" data-status="known" bindtap="mark">认识</view>
+    </view>
+
+    <view class="nav-row">
+      <view class="nav-btn" bindtap="prev">上一个</view>
+      <view class="nav-btn primary" bindtap="next">下一个</view>
+    </view>
+  </block>
+
+  <block wx:elif="{{mode === 'spell'}}">
+    <view class="spell-type-tabs">
+      <view class="spell-type-tab {{spellMode === 'online' ? 'active' : ''}}" data-mode="online" bindtap="switchSpellMode">线上听写</view>
+      <view class="spell-type-tab {{spellMode === 'paper' ? 'active' : ''}}" data-mode="paper" bindtap="switchSpellMode">纸笔听写</view>
+    </view>
+
+    <block wx:if="{{spellMode === 'online'}}">
+      <view class="spell-card">
+      <view class="spell-eyebrow">看中文，拼出英文单词</view>
+      <view class="spell-meaning">{{current.meaning}}</view>
+      <view class="spell-pos">{{current.pos}} · {{current.phonetic}}</view>
+      <view class="spell-audio" bindtap="playCurrent">▶ 听单词和例句</view>
+
+      <view class="letter-boxes {{spellState}}" bindtap="focusSpelling">
+        <view class="letter-box" wx:for="{{spellBoxes}}" wx:key="index">{{item.value}}</view>
+      </view>
+      <input class="spell-keyboard" value="{{spellInput}}" maxlength="{{spellLength}}"
+        focus="{{spellFocus}}" bindinput="onSpellInput" confirm-type="done"
+        placeholder="点击上方字母框后输入" />
+
+      <view class="spell-message {{spellState}}" wx:if="{{spellMessage}}">{{spellMessage}}</view>
+      <view class="spell-actions">
+        <view class="spell-btn" bindtap="retrySpelling">重新输入</view>
+        <view class="spell-btn" bindtap="revealSpelling">查看答案</view>
+      </view>
+
+      <view class="example-card spell-example">
+        <view class="block-title-row">
+          <view class="block-title">例句</view>
+          <view class="mini-sound" bindtap="playExample">▶ 播放</view>
+        </view>
+        <view class="ex">{{current.example}}</view>
+        <view class="ex-cn">{{current.exampleCn}}</view>
+      </view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="paper-spell-card" wx:if="{{!paperRunning && !paperPaused && !paperFinished}}">
+        <view class="paper-title">本节纸笔听写</view>
+        <view class="paper-sub">共 {{total}} 个单词，每个单词自动朗读两遍</view>
+
+        <view class="paper-setting-row">
+          <view>
+            <view class="paper-setting-title">单词间隔</view>
+            <view class="paper-setting-sub">读完两遍后，等待再播放下一个</view>
+          </view>
+          <view class="paper-interval">{{paperIntervalSec}} 秒</view>
+        </view>
+        <slider min="3" max="20" step="1" value="{{paperIntervalSec}}"
+          activeColor="#d9a315" backgroundColor="#eee2ba" block-color="#d9a315"
+          bindchange="onPaperIntervalChange" />
+        <view class="paper-scale"><text>3秒</text><text>默认8秒</text><text>20秒</text></view>
+        <view class="paper-tip">播放时不会显示答案，请准备纸笔后开始。</view>
+        <view class="paper-main-btn" bindtap="startPaperSpelling">开始纸笔听写</view>
+      </view>
+
+      <view class="paper-spell-card paper-running-card" wx:if="{{paperRunning || paperPaused}}">
+        <view class="paper-count">第 {{paperIndex + 1}} / {{total}} 个</view>
+        <view class="paper-inner-progress">
+          <view class="paper-inner-bar" style="width: {{(paperIndex + 1) * 100 / total}}%"></view>
+        </view>
+        <view class="paper-status-icon">{{paperPhase === 'playing' ? '♫' : (paperPhase === 'paused' ? 'Ⅱ' : paperCountdown)}}</view>
+        <view class="paper-status-title" wx:if="{{paperPhase === 'playing'}}">正在朗读第 {{paperIndex + 1}} 个单词</view>
+        <view class="paper-status-title" wx:elif="{{paperPhase === 'waiting'}}">{{paperCountdown}} 秒后播放下一个</view>
+        <view class="paper-status-title" wx:else>听写已暂停</view>
+        <view class="paper-status-sub">每个单词朗读两遍 · 间隔 {{paperIntervalSec}} 秒</view>
+        <view class="paper-controls">
+          <view class="paper-control primary" wx:if="{{paperRunning}}" bindtap="pausePaperSpelling">暂停</view>
+          <view class="paper-control primary" wx:else bindtap="resumePaperSpelling">继续</view>
+          <view class="paper-control" bindtap="resetPaperSpelling">结束</view>
+        </view>
+      </view>
+
+      <view class="paper-spell-card paper-finished" wx:if="{{paperFinished}}">
+        <view class="paper-done">✓</view>
+        <view class="paper-title">本节纸笔听写完成</view>
+        <view class="paper-sub">已朗读 {{total}} 个单词，每个单词两遍。</view>
+        <view class="paper-controls">
+          <view class="paper-control primary" bindtap="restartPaperSpelling">再听写一次</view>
+          <view class="paper-control" bindtap="togglePaperAnswers">{{showPaperAnswers ? '收起答案' : '核对答案'}}</view>
+        </view>
+        <scroll-view class="paper-answer-list" scroll-y wx:if="{{showPaperAnswers}}">
+          <view class="paper-answer" wx:for="{{words}}" wx:key="id">
+            <text class="paper-answer-no">{{index + 1}}.</text>
+            <text class="paper-answer-word">{{item.word}}</text>
+            <text class="paper-answer-meaning">{{item.meaning}}</text>
+          </view>
+        </scroll-view>
+      </view>
+    </block>
+  </block>
+
+  <block wx:else>
+    <view class="word-list">
+      <view class="list-item" wx:for="{{words}}" wx:key="id" data-index="{{index}}" bindtap="jump">
+        <view class="row between">
+          <view>
+            <text class="list-word">{{item.word}}</text>
+            <text class="list-ph">{{item.phonetic}}</text>
+          </view>
+          <text class="status-tag {{statusMap[item.id] === 'known' ? 'known' : ''}}">
+            {{statusMap[item.id] === 'known' ? '已掌握' : '去学习'}}
+          </text>
+        </view>
+        <view class="list-mean">{{item.pos}} {{item.meaning}}</view>
+        <view class="list-example">{{item.example}}</view>
+      </view>
+    </view>
+  </block>
+</view>
+
+<view class="test-footer" wx:if="{{total > 0 && !paperRunning && !paperPaused}}">
+  <view class="test-info">本课 {{total}} 词</view>
+  <view class="test-button" bindtap="startQuiz">开始单词测试（10题）</view>
+</view>
+
+<view class="empty" wx:if="{{total === 0}}">该课节暂无单词，可通过“导入词表”补充</view>

@@ -1,0 +1,42 @@
+<view class="page" wx:if="{{result}}">
+  <view class="card score-card">
+    <view class="score {{result.passed ? 'pass' : 'fail'}}">{{result.score}}</view>
+    <view class="score-label">得分</view>
+    <view class="row center">
+      <text class="tag {{result.passed ? 'green' : 'orange'}}">{{result.passed ? '已通过' : '未通过'}}</text>
+      <text class="tag gray">正确 {{result.correctCount}}/{{result.total}}</text>
+      <text class="tag gray">通过线 {{result.passLine}} 分</text>
+    </view>
+    <view class="sub">用时 {{result.duration}} 秒</view>
+  </view>
+
+  <view class="card warn" wx:if="{{result.pending}}">
+    <view class="row between">
+      <view>
+        <view class="strong">成绩已本地暂存</view>
+        <view class="sub">联网后可在首页或此处点击重试提交</view>
+      </view>
+      <view class="btn mini" bindtap="retrySync">重试</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{result.wrongList.length}}">
+    <view class="title">错题（{{result.wrongList.length}}）</view>
+    <view class="wrong" wx:for="{{result.wrongList}}" wx:key="wordId">
+      <view class="row between">
+        <view class="wrong-word">{{item.word}}</view>
+        <text class="tag gray">{{item.type === 'en2cn' ? '英译中' : '中译英'}}</text>
+      </view>
+      <view class="wrong-line"><text class="k">正确</text>{{item.correctText}}</view>
+      <view class="wrong-line err"><text class="k">你的选择</text>{{item.yourText}}</view>
+    </view>
+  </view>
+
+  <view class="btn-row">
+    <view class="btn plain" bindtap="retest">重测本节</view>
+    <view class="btn ghost" wx:if="{{hasNext}}" bindtap="goNextLesson">下一课</view>
+  </view>
+  <view class="btn ghost" style="margin-top:20rpx" bindtap="backToLessons">返回课节列表</view>
+</view>
+
+<view class="empty" wx:if="{{!result}}">加载中…</view>

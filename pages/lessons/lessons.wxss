@@ -1,0 +1,54 @@
+.head .title {
+  font-size: 32rpx;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10rpx;
+}
+
+.lesson {
+  width: calc(25% - 20rpx);
+  margin: 10rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 18rpx 8rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(31, 36, 48, 0.05);
+}
+
+.lesson-no {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.lesson-topic {
+  font-size: 22rpx;
+  color: #5a6478;
+  margin: 6rpx 0;
+}
+
+.lesson-range {
+  font-size: 20rpx;
+  color: #a0a8b8;
+}
+
+.lesson-status {
+  margin-top: 10rpx;
+  font-size: 20rpx;
+  color: #22a06b;
+}
+
+.lesson-status.learn { color: #e08a1e; }
+.lesson-status.todo { color: #b6bdcc; }
+
+.lesson.passed {
+  background: #f2fbf6;
+}
+
+.loading {
+  text-align: center;
+  color: #a0a8b8;
+  padding: 40rpx;
+}

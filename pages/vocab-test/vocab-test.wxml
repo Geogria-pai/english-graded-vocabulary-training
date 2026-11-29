@@ -1,0 +1,49 @@
+<view class="page">
+  <!-- 说明 -->
+  <block wx:if="{{stage === 'intro'}}">
+    <view class="card intro">
+      <view class="intro-title">词汇量测试</view>
+      <view class="intro-sub">{{count}} 道四选一，按难度分层抽题，约 3 分钟</view>
+      <view class="rule">
+        <view>· 题目覆盖 0–12000 词频区间，分层估算你的词汇量</view>
+        <view>· 不确定的词请直接点「不认识」，避免猜测导致高估</view>
+        <view>· 完成后给出估算区间与推荐模块</view>
+      </view>
+      <view class="btn" bindtap="start" wx:if="{{!loading}}">开始测试</view>
+      <view class="btn disabled" wx:else>出题…</view>
+    </view>
+  </block>
+
+  <!-- 答题 -->
+  <block wx:else>
+    <view class="bar-wrap">
+      <view class="row between">
+        <text class="muted">第 {{index + 1}}/{{total}} 题</text>
+        <text class="muted" bindtap="exit">退出</text>
+      </view>
+      <view class="progress">
+        <view class="bar" style="width: {{percent}}%"></view>
+      </view>
+    </view>
+
+    <view class="answer-feedback {{feedbackType}}" wx:if="{{answerLocked}}">
+      <view class="feedback-icon">{{feedbackType === 'correct' ? '✓' : '×'}}</view>
+      <view class="feedback-text">{{feedbackMessage}}</view>
+    </view>
+
+    <view class="card stem-card">
+      <view class="stem">{{current.stem}}</view>
+      <view class="stem-tip">{{current.stemTip}}</view>
+    </view>
+
+    <view class="options">
+      <view class="option {{answerLocked && item.key === current.answer ? 'correct' : ''}} {{answerLocked && item.key === selectedKey && item.key !== current.answer ? 'wrong' : ''}} {{answerLocked ? 'locked' : ''}}"
+        wx:for="{{current.options}}" wx:key="key" data-key="{{item.key}}" bindtap="choose">
+        <view class="opt-key">{{item.key}}</view>
+        <view class="opt-text">{{item.text}}</view>
+      </view>
+    </view>
+
+    <view class="btn plain unknown" bindtap="unknown">不认识，跳过</view>
+  </block>
+</view>

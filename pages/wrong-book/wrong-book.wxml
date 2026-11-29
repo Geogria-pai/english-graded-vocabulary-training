@@ -1,0 +1,41 @@
+<view class="page wrong-page">
+  <view class="wrong-hero">
+    <view>
+      <view class="hero-kicker">集中复习，逐个消灭</view>
+      <view class="hero-title">我的错题本</view>
+      <view class="hero-sub">测试和听写答错的单词会自动收录</view>
+    </view>
+    <view class="wrong-count">{{total}}</view>
+  </view>
+
+  <view class="toolbar" wx:if="{{total > 0}}">
+    <view class="toolbar-btn primary" bindtap="goDictation">开始每日听写</view>
+    <view class="toolbar-btn" bindtap="clearAll">清空错题</view>
+  </view>
+
+  <view class="wrong-card" wx:for="{{words}}" wx:key="key">
+    <view class="word-row">
+      <view>
+        <view class="word-name">{{item.word}}</view>
+        <view class="phonetic">{{item.phonetic}}</view>
+      </view>
+      <view class="sound-btn" data-key="{{item.key}}" data-word="{{item.word}}" bindtap="playWord">
+        {{playingKey === item.key ? '◼' : '▶'}}
+      </view>
+    </view>
+    <view class="meaning"><text class="pos">{{item.pos}}</text>{{item.meaning}}</view>
+    <view class="example" wx:if="{{item.example}}">{{item.example}}</view>
+    <view class="example-cn" wx:if="{{item.exampleCn}}">{{item.exampleCn}}</view>
+    <view class="card-foot">
+      <view class="wrong-times">累计答错 {{item.wrongCount}} 次</view>
+      <view class="master-btn" data-key="{{item.key}}" bindtap="markMastered">✓ 已掌握</view>
+    </view>
+  </view>
+
+  <view class="empty-card" wx:if="{{total === 0}}">
+    <view class="empty-icon">✓</view>
+    <view class="empty-title">暂时没有错题</view>
+    <view class="empty-sub">完成单词测试或每日听写后，错词会自动出现在这里</view>
+    <view class="empty-btn" bindtap="goStudy">去学习单词</view>
+  </view>
+</view>

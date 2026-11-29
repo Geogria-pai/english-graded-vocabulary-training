@@ -1,0 +1,51 @@
+<view class="page" wx:if="{{result}}">
+  <view class="card hero">
+    <view class="hero-label">估算词汇量</view>
+    <view class="hero-num">{{result.estimated}}</view>
+    <view class="hero-range">区间 {{result.low}} – {{result.high}}</view>
+    <view class="sub">正确 {{result.correctCount}}/{{result.total}} 题</view>
+  </view>
+
+  <view class="card warn" wx:if="{{result.pending}}">
+    <view class="row between">
+      <view>
+        <view class="strong">结果已本地暂存</view>
+        <view class="sub">联网后可重试提交</view>
+      </view>
+      <view class="btn mini" bindtap="retrySync">重试</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">各区间掌握度</view>
+    <view class="band" wx:for="{{result.bandStats}}" wx:key="band">
+      <view class="row between">
+        <text class="band-label">{{item.label}} 词</text>
+        <text class="muted">{{item.correctText}} · {{item.ratePercent}}%</text>
+      </view>
+      <view class="progress">
+        <view class="bar" style="width: {{item.ratePercent}}%"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="title">推荐模块</view>
+    <view class="rec-mod" wx:for="{{result.recommend}}" wx:key="id" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="openModule">
+      <view class="row between">
+        <view>
+          <view class="mod-name">{{item.name}}</view>
+          <view class="sub">{{item.subtitle}} · {{item.rangeText}}</view>
+        </view>
+        <text class="tag {{item.match > 0 ? 'green' : 'gray'}}">{{item.match > 0 ? '匹配 ' + item.match + '%' : '预备'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-row">
+    <view class="btn plain" bindtap="retest">再测一次</view>
+    <view class="btn ghost" bindtap="goHome">返回首页</view>
+  </view>
+</view>
+
+<view class="empty" wx:if="{{!result}}">加载中…</view>

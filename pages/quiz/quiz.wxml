@@ -1,0 +1,42 @@
+<view class="page" wx:if="{{!loading && total > 0}}">
+  <view class="bar-wrap">
+    <view class="row between">
+      <text class="muted">第 {{index + 1}}/{{total}} 题 · {{directionText}}</text>
+      <text class="muted" bindtap="exit">退出</text>
+    </view>
+    <view class="progress">
+      <view class="bar" style="width: {{percent}}%"></view>
+    </view>
+  </view>
+
+  <view class="card stem-card">
+    <view class="stem">{{current.stem}}</view>
+    <view class="stem-tip">{{current.stemTip}}</view>
+    <view class="quiz-sound" wx:if="{{current.type === 'en2cn' || current.type === 'audio2en'}}" bindtap="playQuestion">
+      {{audioPlaying ? '正在播放…' : '▶ 再听一次'}}
+    </view>
+  </view>
+
+  <view class="options">
+    <view class="option
+      {{selected === item.key && item.correct ? 'right' : ''}}
+      {{selected === item.key && !item.correct ? 'wrong' : ''}}
+      {{locked && item.correct ? 'answer' : ''}}"
+      wx:for="{{current.options}}" wx:key="key"
+      data-key="{{item.key}}" bindtap="choose">
+      <view class="opt-key">{{item.key}}</view>
+      <view class="opt-text">{{item.text}}</view>
+      <view class="opt-icon" wx:if="{{locked && item.correct}}">✓</view>
+      <view class="opt-icon" wx:if="{{selected === item.key && !item.correct}}">✕</view>
+    </view>
+  </view>
+
+  <view class="feedback {{isCorrect ? 'ok' : 'no'}}" wx:if="{{locked}}">
+    {{isCorrect ? '回答正确' : '回答错误，正确答案已标出'}}
+  </view>
+
+  <view class="btn ghost" style="margin-top:30rpx" wx:if="{{locked && index < total - 1}}" bindtap="next">下一题</view>
+</view>
+
+<view class="empty" wx:if="{{!loading && total === 0}}">暂无题目</view>
+<view class="loading" wx:if="{{loading}}">出题中…</view>

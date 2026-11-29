@@ -1,8 +1,22 @@
-# Local configuration and secrets
+# Local developer settings
 project.private.config.json
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Credentials and server-local settings
 .env
 .env.*
-node_modules/
+!.env.example
 *.pem
 *.key
+
+# Installed dependencies, caches and logs
+node_modules/
+.cache/
+coverage/
 *.log
+
+# Packaging outputs
+*.zip

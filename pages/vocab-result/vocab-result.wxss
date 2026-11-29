@@ -1,0 +1,67 @@
+.hero {
+  text-align: center;
+  padding: 50rpx 28rpx 40rpx;
+  background: linear-gradient(135deg, #4f7cff, #7aa2ff);
+  color: #fff;
+}
+
+.hero-label {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.hero-num {
+  font-size: 96rpx;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.hero-range {
+  font-size: 28rpx;
+  opacity: 0.95;
+}
+
+.hero .sub {
+  color: #fff;
+  opacity: 0.85;
+}
+
+.warn {
+  background: #fff8ec;
+}
+
+.btn.mini {
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 28rpx;
+  border-radius: 30rpx;
+  background: #4f7cff;
+  color: #fff;
+  font-size: 26rpx;
+}
+
+.band {
+  margin-top: 20rpx;
+}
+
+.band-label {
+  font-size: 26rpx;
+}
+
+.band .progress {
+  margin-top: 10rpx;
+}
+
+.rec-mod {
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #f0f2f6;
+}
+
+.rec-mod:last-child {
+  border-bottom: none;
+}
+
+.mod-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}

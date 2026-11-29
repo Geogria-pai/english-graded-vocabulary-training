@@ -1,0 +1,32 @@
+.tip {
+  font-size: 24rpx;
+  color: #8a94a6;
+  padding: 0 8rpx 16rpx;
+}
+
+.module {
+  border-left: 8rpx solid #4f7cff;
+}
+
+.mod-name {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.mod-desc {
+  font-size: 24rpx;
+  color: #5a6478;
+  margin: 16rpx 0 20rpx;
+  line-height: 1.6;
+}
+
+.mod-foot {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+}
+
+.loading {
+  text-align: center;
+  color: #a0a8b8;
+  padding: 40rpx;
+}
