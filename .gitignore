@@ -1,0 +1,8 @@
+# Local configuration and secrets
+project.private.config.json
+.env
+.env.*
+node_modules/
+*.pem
+*.key
+*.log
